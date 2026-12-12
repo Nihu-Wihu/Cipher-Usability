@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caesar Cipher Usability Demo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card {
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    textarea, input, select, button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 18px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover { background: #7dd3fc; }
+    .output {
+      margin-top: 18px;
+      padding: 14px;
+      background: #0f172a;
+      border-radius: 8px;
+      border-left: 4px solid #38bdf8;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Caesar Cipher (94-Character Set)</h1>
+    <p>Encrypt or decrypt messages across lowercase, uppercase, digits, and punctuation while preserving spaces.</p>
+
+    <label for="message">Message</label>
+    <textarea id="message" rows="3" placeholder="Enter your message...">Hello, World! 123</textarea>
+
+    <label for="key">Key (0 to 93)</label>
+    <input id="key" type="number" min="0" max="93" value="5" />
+
+    <label for="mode">Mode</label>
+    <select id="mode">
+      <option value="encrypt">Encrypt</option>
+      <option value="decrypt">Decrypt</option>
+    </select>
+
+    <button onclick="runCipher()">Run Cipher</button>
+
+    <div class="output">
+      <strong>Result:</strong>
+      <p id="result">Mjqqt; 1twqi& 678</p>
+    </div>
+  </div>
+
+  <script>
+    const possibleCharacters =
+      "abcdefghijklmnopqrstuvwxyz" +
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+      "0123456789" +
+      "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+
+    function runCipher() {
+      const initialMessage = document.getElementById("message").value;
+      const key = parseInt(document.getElementById("key").value, 10) || 0;
+      const mode = document.getElementById("mode").value;
+      let shiftedMessage = "";
+
+      for (const character of initialMessage) {
+        const initialPosition = possibleCharacters.indexOf(character);
+        if (initialPosition !== -1) {
+          let shiftedPosition =
+            mode === "encrypt" ? initialPosition + key : initialPosition - key;
+
+          if (shiftedPosition >= possibleCharacters.length) {
+            shiftedPosition -= possibleCharacters.length;
+          } else if (shiftedPosition < 0) {
+            shiftedPosition += possibleCharacters.length;
+          }
+          shiftedMessage += possibleCharacters[shiftedPosition];
+        } else {
+          shiftedMessage += character;
+        }
+      }
+
+      document.getElementById("result").textContent = shiftedMessage;
+    }
+  </script>
+</body>
+</html>
